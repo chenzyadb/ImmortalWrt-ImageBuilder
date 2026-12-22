@@ -24,9 +24,9 @@ arch aarch64_generic 10\n\
 arch aarch64_cortex-a53 15' repositories.conf
 
 if [ -x /usr/bin/apk ]; then
-    prepare_nikki_packages SNAPSHOT apk
+    prepare_nikki_packages SNAPSHOT apk || exit 1
 else
-    prepare_nikki_packages openwrt-24.10 ipk
+    prepare_nikki_packages openwrt-24.10 ipk || exit 1
 fi
 
 

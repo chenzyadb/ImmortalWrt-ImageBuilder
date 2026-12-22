@@ -48,7 +48,7 @@ ls -lh /home/build/immortalwrt/extra-packages/*.run
 # 解压并拷贝ipk到packages目录
 sh shell/prepare-packages.sh
 ls -lah /home/build/immortalwrt/packages/
-prepare_nikki_packages openwrt-24.10 ipk
+prepare_nikki_packages openwrt-24.10 ipk || exit 1
 PACKAGES="$PACKAGES $NIKKI_PACKAGES"
 # 添加架构优先级信息
 sed -i '1i\

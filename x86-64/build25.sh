@@ -39,7 +39,7 @@ else
   sh shell/apk-prepare-packages.sh
   ls -lah /home/build/immortalwrt/packages/
 fi
-prepare_nikki_packages openwrt-25.12 apk
+prepare_nikki_packages openwrt-25.12 apk || exit 1
 
 
 # 输出调试信息

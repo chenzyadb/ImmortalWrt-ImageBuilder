@@ -41,7 +41,7 @@ else
   ls -lah /home/build/immortalwrt/packages/
 fi
 
-prepare_nikki_packages openwrt-24.10 ipk
+prepare_nikki_packages openwrt-24.10 ipk || exit 1
 
 # 输出调试信息
 echo "$(date '+%Y-%m-%d %H:%M:%S') - 开始构建固件..."

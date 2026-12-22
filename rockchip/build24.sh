@@ -46,7 +46,7 @@ else
   arch aarch64_cortex-a53 15' repositories.conf
 fi
 
-prepare_nikki_packages openwrt-24.10 ipk
+prepare_nikki_packages openwrt-24.10 ipk || exit 1
 
 
 # 输出调试信息

@@ -58,7 +58,7 @@ sed -i -E "s|(src/gz immortalwrt_telephony .*aarch64_cortex-a[0-9]+)/telephony|s
 echo "✅ repositories.conf updated for $PROFILE with generic fallback and LUCI_VERSION=$LUCI_VERSION"
 echo "Current repositories.conf content:"
 cat repositories.conf
-prepare_nikki_packages openwrt-24.10 ipk
+prepare_nikki_packages openwrt-24.10 ipk || exit 1
 # 输出调试信息
 echo "$(date '+%Y-%m-%d %H:%M:%S') - Starting build process..."
 

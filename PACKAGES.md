@@ -16,7 +16,7 @@
 | luci-theme-kucat      | 酷猫主题                  | [sirpdboy/luci-theme-kucat](https://github.com/sirpdboy/luci-theme-kucat)                 |
 | luci-app-mosdns                | 高性能 DNS 分流器，支持 DoH/DoQ 等         | [sbwml/luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns)                     |
 | luci-app-nekobox               | 代理工具      | [Thaolga/luci-app-nekobox](https://github.com/Thaolga/openwrt-nekobox)       |
-| luci-app-nikki                 | 代理工具               | [nikkinikki-org/OpenWrt-nikki](https://github.com/nikkinikki-org/OpenWrt-nikki)                                                                     |
+| luci-app-nikki                 | 代理工具，预装 Zashboard 面板和 GeoX 数据 | [nikkinikki-org/OpenWrt-nikki](https://github.com/nikkinikki-org/OpenWrt-nikki)                                                                     |
 | luci-app-momo                 | 代理工具               | [nikkinikki-org/momo](https://github.com/nikkinikki-org/OpenWrt-momo)                                                                     |
 | luci-app-passwall2             | 代理工具           | [Openwrt-Passwall/openwrt-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)       |
 | luci-app-ssr-plus              | 代理工具                | [coolsnowwolf/luci-app-ssr-plus](https://github.com/fw876/helloworld) |
@@ -30,3 +30,14 @@
 | luci-theme-aurora      | 极光主题 0.9                 | [eamonxg/luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora)                 |
 | luci-app-bandix      | Bandix流量监控 0.11                 | [timsaya/luci-app-bandix](https://github.com/timsaya/luci-app-bandix)                 |
 | luci-app-rtp2httpd      |  IPTV 流媒体转发服务器                 | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd)                 |                    |
+
+## Nikki 离线资源
+
+集成 Nikki 的固件在构建时下载并校验以下资源，刷机后不需要再下载面板或基础 GeoX 数据：
+
+- [Zashboard](https://github.com/Zephyruso/zashboard) 面板：`/etc/nikki/run/ui/`，使用系统字体。
+- [MetaCubeX GeoX](https://github.com/MetaCubeX/meta-rules-dat) 数据：`/etc/nikki/run/` 下的 `GeoSite.dat`、`GeoIP.dat`、`Country.mmdb` 和 `ASN.mmdb`，支持 DAT 和 MMDB 两种 GeoIP 格式。
+
+首次使用时，在 LuCI 的 Nikki 中导入并选择自己的配置或订阅，启用服务后即可打开面板。固件不内置订阅，也不会自动开启代理。自定义配置中的远程规则集仍可能需要联网下载。
+
+资源下载或 SHA-256 校验失败时会停止构建。小闪存设备请注意固件大小。
